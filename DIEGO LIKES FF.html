@@ -1,0 +1,148 @@
+    <!DOCTYPE html>  
+    <html lang="es">  
+    <head>  
+        <link rel="icon" type="image/png" href="https://www.mrfresayt.com/icon.png" sizes="32x32">  
+        
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-54W3E5E08S"></script>  
+        
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async='async' src='https://www.googletagmanager.com/gtag/js?id=G-KEZ4SVSFKY'/>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag(&#39;js&#39;, new Date());
+  gtag(&#39;config&#39;, &#39;G-KEZ4SVSFKY&#39;);
+</script>
+
+        <meta property="og:title" content="DIEGO LIKES FF">  
+        <meta property="og:description" content="Disponible Para Todas Las Regiones">  
+        <meta property="og:image" content="https://mrfresayt.com/icon.png">  
+        <meta property="og:url" content="text">  
+
+        <meta charset="UTF-8">  
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">  
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+        <title>DIEGO LIKES FF</title>  
+        <meta name="description" content="¡Disponible Para Todas Las Regiones!">  
+
+        <link rel="stylesheet" href="https://mrfresayt.com/css/register.css">  
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+    </head>  
+    <body>  
+        <div class="form-container">  
+            <form id="sendLikesForm">  
+                <span style="color: #FF1A1A; padding:10px; text-align: center; font-size:30px; font-weight: bold; display: block; margin: 10px">diego.chulo1 likes</span>  
+                <div class="line" style="background-color: #FF1A1A"></div>  
+                <div style="padding:15px">  
+                    <input type="text" id="id" name="id" placeholder="id para enviar likes?" required><br>  
+                </div>  
+                <div class="line" style="background-color: #FF1A1A"></div>  
+                <div style="padding:15px;">  
+                <input name="envia" class="botao" type="submit" value="ENVIAR LIKES">  
+                </div>  
+            </form>  
+        </div>  
+        <script>  
+        let clickCount = 0; // Contador de clics
+
+        const form = document.getElementById('sendLikesForm');  
+
+        form.addEventListener('submit', async function (event) {  
+            event.preventDefault(); // Detenemos el envío predeterminado del formulario  
+
+            clickCount++; // Incrementamos el contador de clics
+
+            if (clickCount < 4) { 
+                Swal.fire({ 
+                    title: 'diego.chulo1 info', 
+                    text: 'Serás Llevado al canal del creador', 
+                    icon: 'info', 
+                    showConfirmButton: true,
+                }).then(() => {
+                    window.location.href = "https://www.instagram.com/diego.chulo1?igsh=OTRobWd6eWY4eDVz"; // Redirigir al enlace
+                });
+                return; // Salimos de la función
+            }  
+
+            const idInput = document.getElementById('id').value.trim();  
+
+            if (!idInput) {  
+                Swal.fire("Error", "Por Favor, Ingresa Un ID Válido.", "error");  
+                return;  
+            }  
+
+            const apiUrl = `https://blnhublikes1.discloud.app/send_likes?id=${encodeURIComponent(idInput)}&key=mrfresayt`;  
+
+            Swal.fire({  
+                title: "Verificando datos",  
+                text: "Por Favor, Espera Un Momento.",  
+                icon: "info",  
+                showConfirmButton: false,  
+                allowOutsideClick: false,  
+                allowEscapeKey: false,  
+                willOpen: () => {  
+                    Swal.showLoading();  
+                },  
+            });  
+
+            try {  
+                // Usar proxy para evitar CORS  
+                const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(apiUrl)}`;  
+                const response = await fetch(proxyUrl);  
+
+                if (!response.ok) {  
+                    throw new Error(`Error Al Consultar los likes: ${response.statusText}`);  
+                }  
+
+                const proxyData = await response.json();
+                if (!proxyData.contents || proxyData.contents.trim().charAt(0) !== '{') {
+                    throw new Error("La API No Devolvió JSON Válido");
+                    
+                }
+                const data = JSON.parse(proxyData.contents);
+
+                // Verificar si la API devuelve datos válidos  
+                if (!data || !data.nickname) {  
+                    throw new Error("Respuesta Inesperada De La API.");  
+                }  
+
+                const formattedResult = `DIEGO INFO LIKES'
+
+NOMBRE: ${data.nickname}
+ENVIO: ${data.sent}
+ANTES: ${data.likes_antes}
+AHORA: ${data.likes_depois}
+CREADOR: $diego.chulo1
+`;
+
+                // Mostrar el resultado en SweetAlert  
+                await Swal.fire({  
+                    title: 'Resultado Del Envío',  
+                    html: `<pre>${formattedResult}</pre>`,  
+                    icon: 'success',  
+                    confirmButtonText: 'Ok'  
+                });  
+
+                // Copiar al portapapeles  
+                navigator.clipboard.writeText(formattedResult);  
+
+            } catch (error) {  
+                Swal.fire({  
+                    title: 'Error',  
+                    text: error.message,  
+                    icon: 'error',  
+                    confirmButtonText: 'Cerrar'  
+                });  
+            }  
+        });  
+        </script>  
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">  
+        <a href="https://t.me/diegochulo1" class="support" target="_blank">  
+        <i class="bi bi-telegram icono" style="color: #00ff00; font-size: 2rem;"></i>  
+        </a>
+
+    </body>  
+    </html>
